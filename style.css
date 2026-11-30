@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -22,6 +23,8 @@ body {
     overflow-x: hidden;
 }
 
+/* Logo */
+
 .logo-container {
     position: fixed;
     top: 4%;
@@ -42,6 +45,7 @@ body {
     filter: drop-shadow(0 4px 10px rgba(120, 85, 45, 0.15));
 }
 
+/* Main Game Container */
 
 .game-container {
     width: 100%;
@@ -56,6 +60,8 @@ body {
     box-shadow: 0 8px 25px rgba(120, 85, 45, 0.10);
 }
 
+/* Header */
+
 .game-header h1 {
     font-size: clamp(1.55rem, 6vw, 2rem);
     margin-bottom: 8px;
@@ -67,15 +73,18 @@ body {
     font-size: clamp(0.8rem, 2.8vw, 0.9rem);
 }
 
+/* Scoreboard */
+
 .game-info {
     display: flex;
     justify-content: space-between;
-    gap: clamp(8px, 2.5vw, 12px);
+    gap: clamp(6px, 2vw, 12px);
     margin: clamp(12px, 3vw, 20px) 0;
 }
 
 .score {
     flex: 1;
+    min-width: 0;
     background: #FFF0BF;
     padding: clamp(9px, 2.5vw, 12px);
     border-radius: 12px;
@@ -85,14 +94,23 @@ body {
     background: #DDF2FF;
 }
 
+.game-info .best-score {
+    background: #E5F5DF;
+}
+
 .score h3 {
-    font-size: clamp(0.75rem, 2.5vw, 0.88rem);
+    font-size: clamp(0.7rem, 2.5vw, 0.88rem);
     color: #79633C;
     margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.best-score h3 {
+    color: #477B43;
 }
 
 .score p {
-    font-size: clamp(1.25rem, 4.5vw, 1.45rem);
+    font-size: clamp(1.15rem, 4.5vw, 1.45rem);
     font-weight: bold;
     color: #354052;
 }
@@ -100,6 +118,8 @@ body {
 #timer.time-up {
     color: #F04444;
 }
+
+/* Game Board */
 
 .game-board {
     display: grid;
@@ -148,6 +168,8 @@ body {
     bottom: 20%;
 }
 
+/* Start Button */
+
 #start-btn {
     margin-top: clamp(14px, 3vw, 18px);
     padding: 12px 32px;
@@ -183,6 +205,8 @@ body {
     transform: none;
 }
 
+/* Signature */
+
 .signature {
     position: fixed;
     bottom: 5%;
@@ -204,6 +228,8 @@ body {
     font-size: 15px;
 }
 
+/* Medium Screens */
+
 @media (max-width: 780px) and (min-width: 710px) {
     .logo-container {
         left: 1.5%;
@@ -221,6 +247,8 @@ body {
         font-size: 20px;
     }
 }
+
+/* Tablets and Phones */
 
 @media (max-width: 709px) {
     body {
@@ -267,6 +295,8 @@ body {
     }
 }
 
+/* Small Phones */
+
 @media (max-width: 480px) {
     body {
         padding: 0;
@@ -292,6 +322,22 @@ body {
         justify-content: center;
     }
 
+    .game-info {
+        gap: 6px;
+    }
+
+    .score {
+        padding: 9px 4px;
+    }
+
+    .score h3 {
+        font-size: clamp(0.65rem, 3vw, 0.8rem);
+    }
+
+    .score p {
+        font-size: clamp(1.1rem, 5vw, 1.35rem);
+    }
+
     #start-btn {
         width: 100%;
     }
@@ -305,6 +351,38 @@ body {
         background: #FFFFFF;
     }
 }
+
+/* Very Small Phones */
+
+@media (max-width: 360px) {
+    .game-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .game-info {
+        gap: 5px;
+    }
+
+    .score {
+        padding: 8px 2px;
+    }
+
+    .score h3 {
+        font-size: 0.65rem;
+    }
+
+    .score p {
+        font-size: 1.05rem;
+    }
+
+    .game-board {
+        gap: 7px;
+        padding: 9px;
+    }
+}
+
+/* Short Desktop Screens */
 
 @media (max-height: 620px) and (min-width: 481px) {
     .logo-container {

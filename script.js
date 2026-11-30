@@ -4,8 +4,13 @@ let moleTimeout;
 let timerInterval;
 let score = 0;
 let hideTimeout = [];
+let scoreList = [];
+let bestScore = Number(localStorage.getItem('bestScore')) || 0;
+
 
 const startBtn = document.getElementById('start-btn');
+const bestScoreDisplay = document.getElementById('best-score');
+bestScoreDisplay.innerText = bestScore;
 const moles = document.querySelectorAll('.mole');
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
@@ -45,6 +50,17 @@ const endGame = () => {
   clearInterval(timerInterval);
   clearTimeout(moleTimeout);
 
+  scoreList.push(score);
+
+
+  if (score > bestScore) {
+    bestScore = score;
+
+    localStorage.setItem('bestScore', bestScore);
+
+    bestScoreDisplay.innerText = bestScore;
+  }
+
   hideTimeout.forEach((timeout) => clearTimeout(timeout));
   hideTimeout = [];
 
@@ -54,6 +70,12 @@ const endGame = () => {
   timeCont.style.background = '#4a1212';
   timeCont.style.color = '#7e2d2d';
   timerDisplay.style.color = '#ff9999';
+};
+
+const findGreatest = (scorelist) => {
+  return scorelist.reduce((a, b) => {
+    return a > b ? a : b;
+  }, 0);
 };
 
 const timerStart = () => {
@@ -91,13 +113,13 @@ startBtn.addEventListener('click', () => {
 const holes = document.querySelectorAll('.hole');
 
 holes.forEach(hole => {
-    hole.addEventListener('click', () => {
-        const mole = hole.querySelector('.mole');
+  hole.addEventListener('click', () => {
+    const mole = hole.querySelector('.mole');
 
-        if (gameStatus && mole.classList.contains('active')) {
-            score++;
-            mole.classList.remove('active');
-            scoreDisplay.innerText = score;
-        }
-    });
+    if (gameStatus && mole.classList.contains('active')) {
+      score++;
+      mole.classList.remove('active');
+      scoreDisplay.innerText = score;
+    }
+  });
 });

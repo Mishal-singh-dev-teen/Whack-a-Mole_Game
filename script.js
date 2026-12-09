@@ -4,7 +4,7 @@ let moleTimeout;
 let timerInterval;
 let score = 0;
 let hideTimeout = [];
-let scoreList = [];
+let highScoreList = [];
 let bestScore = Number(localStorage.getItem('bestScore')) || 0;
 
 
@@ -15,7 +15,7 @@ const moles = document.querySelectorAll('.mole');
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
 const timeCont = document.querySelector('.time');
-
+const resetBtn = document.getElementById('reset-best-btn');
 const defaultTimeBg = timeCont.style.background;
 const defaultTimeColor = timeCont.style.color;
 const defaultTimerColor = timerDisplay.style.color;
@@ -50,7 +50,7 @@ const endGame = () => {
   clearInterval(timerInterval);
   clearTimeout(moleTimeout);
 
-  scoreList.push(score);
+  highScoreList.push(score);
 
 
   if (score > bestScore) {
@@ -72,8 +72,14 @@ const endGame = () => {
   timerDisplay.style.color = '#ff9999';
 };
 
-const findGreatest = (scorelist) => {
-  return scorelist.reduce((a, b) => {
+const resetBestScore = () => {
+  bestScore = 0;
+  localStorage.removeItem('bestScore');
+  bestScoreDisplay.innerText = bestScore;
+};
+
+const findGreatest = (score_List) => {
+  return score_List.reduce((a, b) => {
     return a > b ? a : b;
   }, 0);
 };
@@ -122,4 +128,9 @@ holes.forEach(hole => {
       scoreDisplay.innerText = score;
     }
   });
+});
+
+
+resetBtn.addEventListener('click', () => {
+  resetBestScore();
 });

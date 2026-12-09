@@ -251,9 +251,9 @@ body {
     transform: scale(0.98);
 }
 
-/* Signature */
+/* signature-mark */
 
-.signature {
+.signature-mark {
     position: fixed;
     bottom: 5%;
     right: 4%;
@@ -268,7 +268,7 @@ body {
     z-index: 10;
 }
 
-.signature span {
+.signature-mark span {
     color: #E9A23B;
     font-family: Arial, sans-serif;
     font-size: 15px;
@@ -287,7 +287,7 @@ body {
         width: auto;
     }
 
-    .signature {
+    .signature-mark {
         right: 2%;
         bottom: 3%;
         font-size: 20px;
@@ -326,7 +326,7 @@ body {
         padding-bottom: 14px;
     }
 
-    .signature {
+    .signature-mark {
         position: static;
         width: 100%;
         max-width: 480px;
@@ -395,7 +395,7 @@ body {
         font-size: 13px;
     }
 
-    .signature {
+    .signature-mark {
         max-width: 100%;
         border: none;
         border-radius: 0;
@@ -484,7 +484,7 @@ body {
         min-height: 38px;
     }
 
-    .signature {
+    .signature-mark {
         max-width: 400px;
     }
 }
